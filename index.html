@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SOUTH — Hair Salon Glasgow</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black:   #0a0806;
+    --dark:    #111009;
+    --rust:    #5a3418;
+    --rust-mid:#7a4a22;
+    --rust-lt: #a0622e;
+    --cream:   #e8ddd0;
+    --muted:   #9a8f84;
+    --white:   #f5f0eb;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--cream); font-family: 'Outfit', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(10,8,6,.92) 0%, transparent 100%);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; letter-spacing: .35em;
+    color: var(--white); text-decoration: none; z-index: 101;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; transition: color .3s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-book {
+    background: transparent; border: 1px solid var(--rust-lt);
+    color: var(--rust-lt); padding: 10px 28px;
+    font-family: 'Outfit', sans-serif; font-size: .72rem;
+    letter-spacing: .2em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; transition: background .3s, color .3s;
+  }
+  .nav-book:hover { background: var(--rust-lt); color: var(--black); }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px; z-index: 101;
+  }
+  .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--white); transition: all .3s; }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* MOBILE MENU */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(10,8,6,.97);
+    flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--white); text-decoration: none; letter-spacing: .1em; transition: color .3s; }
+  .mobile-menu a:hover { color: var(--rust-lt); }
+  .mobile-book-btn {
+    margin-top: 16px; background: var(--rust-lt); color: var(--black) !important;
+    padding: 16px 48px !important; font-family: 'Outfit', sans-serif !important;
+    font-size: .75rem !important; letter-spacing: .2em !important; text-transform: uppercase !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg { position: absolute; inset: 0; background: var(--black); }
+  .hero-bg-img {
+    position: absolute; inset: 0;
+    background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAGhPbvTGm8RMo5UBcB27oMXaL1IIOUQdcTff0SG2-0rNFNtN9RCtgx6ZgTXk4ZyWg08mju7Mg6BDZVchqq-STgFx7nIlpNaq4rsKrV67GFJIfC37p0MwhRFBCg_nHoDgyyNs-U=s680-w680-h510-rw');
+    background-size: cover; background-position: center top; opacity: .25; filter: saturate(.5);
+  }
+  .hero-bg-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(10,8,6,.95) 0%, rgba(10,8,6,.55) 60%, rgba(10,8,6,.2) 100%),
+                linear-gradient(to top, rgba(10,8,6,.92) 0%, transparent 50%);
+  }
+  .hero-blob { position: absolute; pointer-events: none; }
+  .hero-blob-1 { width: 520px; height: 620px; top: -80px; right: -60px; background: radial-gradient(ellipse, rgba(90,52,24,.55) 0%, transparent 70%); filter: blur(80px); }
+  .hero-blob-2 { width: 340px; height: 480px; bottom: 40px; left: 80px; background: radial-gradient(ellipse, rgba(90,52,24,.3) 0%, transparent 70%); filter: blur(60px); }
+
+  .hero-eyebrow { position: relative; font-size: .68rem; letter-spacing: .35em; text-transform: uppercase; color: var(--rust-lt); margin-bottom: 22px; }
+  .hero-title { position: relative; font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 9vw, 8.5rem); font-weight: 300; line-height: .92; color: var(--white); margin-bottom: 32px; max-width: 700px; }
+  .hero-title em { font-style: italic; color: var(--rust-lt); }
+  .hero-sub { position: relative; max-width: 420px; color: var(--muted); font-size: .95rem; line-height: 1.7; margin-bottom: 48px; }
+  .hero-ctas { position: relative; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary { background: var(--rust-lt); color: var(--black); padding: 16px 42px; font-family: 'Outfit', sans-serif; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; display: inline-block; transition: background .3s; }
+  .btn-primary:hover { background: var(--rust-mid); color: var(--white); }
+  .btn-ghost { color: var(--muted); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--rust); padding-bottom: 2px; transition: color .3s; }
+  .btn-ghost:hover { color: var(--white); }
+
+  .hero-stats { position: absolute; right: 60px; bottom: 80px; display: flex; flex-direction: column; gap: 32px; align-items: flex-end; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--white); line-height: 1; }
+  .stat-label { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 4px; text-align: right; }
+  .stat-divider { width: 1px; height: 40px; background: var(--rust); margin-left: auto; }
+
+  /* SECTIONS */
+  section { padding: 120px 60px; }
+  .section-eyebrow { font-size: .65rem; letter-spacing: .35em; text-transform: uppercase; color: var(--rust-lt); margin-bottom: 18px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 300; line-height: 1.1; color: var(--white); }
+  .section-title em { font-style: italic; color: var(--rust-lt); }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; border-top: 1px solid rgba(90,52,24,.3); }
+  .about-text p { color: var(--muted); font-size: 1rem; line-height: 1.85; margin-top: 28px; max-width: 480px; }
+  .about-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.4; border-left: 2px solid var(--rust); padding-left: 28px; margin-top: 48px; }
+  .about-visual { position: relative; aspect-ratio: 3/4; max-width: 420px; background: var(--dark); overflow: hidden; }
+  .about-visual-label { position: absolute; bottom: 28px; left: 28px; font-size: .65rem; letter-spacing: .25em; text-transform: uppercase; color: var(--rust-lt); }
+  .about-visual-tag { position: absolute; top: 28px; right: 28px; border: 1px solid rgba(160,98,46,.4); padding: 10px 18px; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: var(--cream); }
+
+  /* PHOTO STRIP */
+  .photo-strip { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3px; height: 480px; }
+  .photo-strip img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.88) saturate(.9); transition: filter .4s; }
+  .photo-strip img:hover { filter: brightness(1) saturate(1); }
+
+  /* SERVICES */
+  .services { background: var(--dark); border-top: 1px solid rgba(90,52,24,.25); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card { background: var(--black); padding: 48px 36px; border: 1px solid rgba(90,52,24,.18); transition: border-color .3s; cursor: default; }
+  .service-card:hover { border-color: var(--rust-lt); }
+  .service-num { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--rust); margin-bottom: 28px; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400; color: var(--white); margin-bottom: 16px; line-height: 1.2; }
+  .service-desc { font-size: .85rem; color: var(--muted); line-height: 1.7; }
+  .service-link { display: inline-block; margin-top: 28px; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rust-lt); text-decoration: none; border-bottom: 1px solid rgba(160,98,46,.3); padding-bottom: 2px; transition: color .3s; }
+  .service-link:hover { color: var(--white); }
+
+  /* REVIEWS */
+  .reviews { border-top: 1px solid rgba(90,52,24,.3); }
+  .reviews-header { margin-bottom: 64px; }
+  .reviews-score { display: flex; align-items: baseline; gap: 16px; margin-top: 32px; }
+  .score-big { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: var(--white); line-height: 1; }
+  .score-meta { color: var(--muted); font-size: .8rem; line-height: 1.8; }
+  .stars { color: var(--rust-lt); letter-spacing: 4px; font-size: 1rem; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+  .review-card { border: 1px solid rgba(90,52,24,.25); padding: 36px 32px; transition: border-color .3s; }
+  .review-card:hover { border-color: rgba(90,52,24,.6); }
+  .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.6; margin-bottom: 24px; }
+  .review-author { font-size: .7rem; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+
+  /* INFO BAR */
+  .info-bar { background: var(--rust); padding: 0 60px; display: flex; align-items: stretch; }
+  .info-item { flex: 1; padding: 48px 40px; border-right: 1px solid rgba(10,8,6,.25); display: flex; flex-direction: column; gap: 8px; }
+  .info-item:first-child { padding-left: 0; }
+  .info-item:last-child { border-right: none; }
+  .info-label { font-size: .62rem; letter-spacing: .25em; text-transform: uppercase; color: rgba(10,8,6,.6); }
+  .info-val { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--black); line-height: 1.4; }
+
+  /* CTA STRIP */
+  .cta-strip { padding: 120px 60px; text-align: center; border-top: 1px solid rgba(90,52,24,.3); position: relative; overflow: hidden; }
+  .cta-strip::before { content: 'SOUTH'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Cormorant Garamond', serif; font-size: 22vw; font-weight: 300; color: rgba(90,52,24,.06); white-space: nowrap; pointer-events: none; line-height: 1; }
+  .cta-strip .section-title { margin-bottom: 36px; }
+  .cta-strip p { color: var(--muted); font-size: .95rem; line-height: 1.7; max-width: 420px; margin: 0 auto 48px; }
+
+  /* FOOTER */
+  footer { background: var(--dark); border-top: 1px solid rgba(90,52,24,.25); padding: 60px 60px 40px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; align-items: start; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; letter-spacing: .3em; color: var(--white); display: block; margin-bottom: 16px; }
+  .footer-tagline { font-size: .8rem; color: var(--muted); line-height: 1.7; }
+  .footer-col-title { font-size: .65rem; letter-spacing: .25em; text-transform: uppercase; color: var(--rust-lt); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: .85rem; transition: color .3s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { grid-column: 1/-1; border-top: 1px solid rgba(90,52,24,.2); margin-top: 20px; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: .7rem; color: var(--muted); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--rust); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; background: rgba(10,8,6,.95); }
+    .nav-links { display: none; }
+    .nav-book { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero { padding: 100px 24px 60px; min-height: 100svh; }
+    .hero-title { font-size: clamp(3rem, 13vw, 5rem); }
+    .hero-sub { font-size: .88rem; margin-bottom: 36px; }
+    .hero-stats { display: none; }
+    .hero-ctas { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .btn-primary { padding: 14px 32px; }
+
+    .info-bar { flex-direction: column; padding: 0 24px; }
+    .info-item { padding: 24px 0; border-right: none; border-bottom: 1px solid rgba(10,8,6,.25); }
+    .info-item:last-child { border-bottom: none; }
+    .info-item:first-child { padding-left: 0; }
+
+    section { padding: 64px 24px; }
+
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { max-width: 100%; aspect-ratio: 4/3; }
+    .about-text p { max-width: 100%; }
+
+    .photo-strip { grid-template-columns: 1fr; height: auto; }
+    .photo-strip img { height: 240px; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+    .service-card { padding: 36px 24px; }
+
+    .reviews-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+    .reviews-header { margin-bottom: 40px; }
+    .score-big { font-size: 3.5rem; }
+    .review-card { padding: 28px 24px; }
+
+    .cta-strip { padding: 72px 24px; }
+    .cta-strip p { max-width: 100%; }
+
+    footer { grid-template-columns: 1fr; padding: 48px 24px 32px; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size: clamp(2.6rem, 14vw, 3.8rem); }
+    .photo-strip img { height: 424px; }
+    .score-big { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="closeMenu()">Services</a>
+  <a href="#" onclick="closeMenu()">About</a>
+  <a href="#" onclick="closeMenu()">Freelance Spaces</a>
+  <a href="#" onclick="closeMenu()">Contact</a>
+  <a class="mobile-book-btn" href="https://bookings.gettimely.com/southsalon/bb/book" target="_blank">Book Now</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">SOUTH</a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Freelance Spaces</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <a class="nav-book" href="https://bookings.gettimely.com/southsalon/bb/book" target="_blank">Book Now</a>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-img"></div>
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <p class="hero-eyebrow">Hair Salon — Glasgow Southside</p>
+  <h1 class="hero-title">Where colour<br>meets <em>craft.</em></h1>
+  <p class="hero-sub">Bespoke colour, stunning cuts, and the kind of atmosphere you want to stay in. Glasgow's Pollokshaws Road.</p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="https://bookings.gettimely.com/southsalon/bb/book" target="_blank">Book an Appointment</a>
+    <a class="btn-ghost" href="#">View Services</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">5.0</div><div class="stat-label">Google Rating</div></div>
+    <div class="stat-divider"></div>
+    <div><div class="stat-num">217</div><div class="stat-label">Reviews</div></div>
+  </div>
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item"><span class="info-label">Location</span><span class="info-val">994a Pollokshaws Rd<br>Glasgow G41 2HA</span></div>
+  <div class="info-item"><span class="info-label">Hours</span><span class="info-val">Mon–Sat 9am – 6pm<br>Sun Closed</span></div>
+  <div class="info-item"><span class="info-label">Freelance Spaces</span><span class="info-val">Available Now<br>DM to enquire</span></div>
+  <div class="info-item"><span class="info-label">Book</span><span class="info-val">@south.glasgow<br>hello@southsalon.co.uk</span></div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="about">
+    <div class="about-text">
+      <p class="section-eyebrow">About South</p>
+      <h2 class="section-title">A space for stylists<br>to do what they do <em>best.</em></h2>
+      <p>SOUTH is built around one idea: when a stylist feels at home, so does the client. Whether you're after a beachy balayage, something bold and bright, or the perfect blonde — our team makes hair goals a reality, every time.</p>
+      <blockquote class="about-quote">"Felt like a bargain for such a high end service."</blockquote>
+    </div>
+    <div class="about-visual">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGiqDKFFPGrUui6R_TbUzj3aZdoZUGGAa38QeT9c8tLDps8utVtqs1eUfyOUHCAHn5L_N6Xzl1O3w1gIA2jKTwGB50glpgaSmA1u9TDI4KHhk8ObZzimi_COMYEN6C1O9IZgpk=s680-w680-h510-rw" alt="SOUTH Salon interior" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82) saturate(.85);">
+      <span class="about-visual-label">994a Pollokshaws Road, Glasgow</span>
+      <span class="about-visual-tag">Est. Glasgow<br>Southside</span>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH2FvdDICDEixoBWslkRh5DBFTdPoUGfbZXbjre539pJuW5S7Nut2LUipKCVY085kzQFBZIASslOc7ZHJbmbbskNrfz7xs1acXSYqTRq6VYjCdRqyXS3SkMHD7_a0HHDahZ5iCW=s680-w680-h510-rw" alt="Hairdresser at work">
+  <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFHgY20TS97tB0B3kGJrmuq0iRP8Vw9U76gwDChMPk8s-1mEX76u-IXg6y50zNzod3BWZ4rBXYL4M1e74lFnleRGyaH0N-LOjDcS6_cr9G-uib2rfRq-BSyNfgmmgzOpfbO_5NeeA=s680-w680-h510-rw" alt="Happy customer">
+  <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGhPbvTGm8RMo5UBcB27oMXaL1IIOUQdcTff0SG2-0rNFNtN9RCtgx6ZgTXk4ZyWg08mju7Mg6BDZVchqq-STgFx7nIlpNaq4rsKrV67GFJIfC37p0MwhRFBCg_nHoDgyyNs-U=s680-w680-h510-rw" alt="Styling session">
+</div>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-header">
+    <div><p class="section-eyebrow">What We Do</p><h2 class="section-title">The full range.</h2></div>
+    <a class="btn-ghost" href="#">See all services</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-num">01</div><div class="service-name">Colour &amp; Balayage</div><p class="service-desc">Beachy balayage, bold blocks, classic tints. Colour crafted to suit your face and lifestyle — not just the trend.</p><a class="service-link" href="#">Book this →</a></div>
+    <div class="service-card"><div class="service-num">02</div><div class="service-name">Cuts &amp; Style</div><p class="service-desc">From transformative cuts to precision trims. Every snip is intentional, every finish is polished.</p><a class="service-link" href="#">Book this →</a></div>
+    <div class="service-card"><div class="service-num">03</div><div class="service-name">Blonding</div><p class="service-desc">Perfect blonde, done properly. We take the time to get the tone, the lift, and the condition exactly right.</p><a class="service-link" href="#">Book this →</a></div>
+    <div class="service-card"><div class="service-num">04</div><div class="service-name">Treatments</div><p class="service-desc">Deep conditioning and bond-building treatments to keep your hair healthy between visits.</p><a class="service-link" href="#">Book this →</a></div>
+    <div class="service-card"><div class="service-num">05</div><div class="service-name">Highlights</div><p class="service-desc">Foils, freehand, money-piece. Dimension and light exactly where it needs to be.</p><a class="service-link" href="#">Book this →</a></div>
+    <div class="service-card"><div class="service-num">06</div><div class="service-name">Freelance Spaces</div><p class="service-desc">Stylists, we have space for you. Independent chairs available in the heart of Southside.</p><a class="service-link" href="#">Enquire →</a></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="reviews-header">
+    <p class="section-eyebrow">Google Reviews</p>
+    <h2 class="section-title">What Glasgow says.</h2>
+    <div class="reviews-score">
+      <div class="score-big">5.0</div>
+      <div class="score-meta"><div class="stars">★★★★★</div>217 verified reviews<br><span style="color:var(--rust-lt)">Google · Glasgow Southside</span></div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card"><p class="review-text">"Katy does a great job — feels like a bargain for such a high end service!"</p><span class="review-author">Google Review</span></div>
+    <div class="review-card"><p class="review-text">"Very friendly staff and overall a lovely atmosphere in the salon."</p><span class="review-author">Google Review</span></div>
+    <div class="review-card"><p class="review-text">"Great location with car park right across the road. Couldn't be easier."</p><span class="review-author">Google Review</span></div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <h2 class="section-title">Ready for your<br><em>next appointment?</em></h2>
+  <p>Book online in seconds. No calls, no waiting — just click and confirm your slot.</p>
+  <a class="btn-primary" href="https://bookings.gettimely.com/southsalon/bb/book" target="_blank">Book Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="footer-logo">SOUTH</span>
+    <p class="footer-tagline">A space for stylists to do<br>what they do best.<br><br>Glasgow Southside.</p>
+  </div>
+  <div>
+    <p class="footer-col-title">Navigate</p>
+    <ul class="footer-links">
+      <li><a href="#">Services</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Freelance Spaces</a></li>
+      <li><a href="#">Book</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Find Us</p>
+    <ul class="footer-links">
+      <li><a href="#">994a Pollokshaws Rd, Glasgow G41 2HA</a></li>
+      <li><a href="#">hello@southsalon.co.uk</a></li>
+      <li><a href="#">@south.glasgow</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 SOUTH Hair Salon, Glasgow. All rights reserved.</span>
+    <span class="footer-copy">Built by Lovely Web Studio</span>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    btn.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+</script>
+</body>
+</html>
